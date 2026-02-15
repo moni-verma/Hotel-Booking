@@ -1,0 +1,99 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid px-3">
+
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="/listings">
+      <i class="fa-regular fa-compass fs-4"></i>
+      <span class="d-none d-sm-inline">Wanderlust</span>
+    </a>
+
+    <!-- Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <!-- Left links -->
+      <!-- <div class="navbar-nav">
+        <a class="nav-link fw-semibold" href="/listings">
+          <i class="fa-solid fa-compass me-1"></i> Explore
+        </a>
+      </div> -->
+
+      <!-- 🔍 Search Bar -->
+      <form class="d-flex mx-auto my-2 my-md-0" role="search" action="/listings" method="GET">
+        <div class="input-group">
+          <input
+            class="form-control"
+            type="search"
+            name="search"
+            placeholder="Search destinations..."
+            aria-label="Search"
+            style="min-width: 220px;"
+          >
+          <button class="btn btn-outline-dark" type="submit" title="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Right links -->
+      <div class="navbar-nav ms-auto align-items-md-center gap-md-2">
+        <a class="nav-link fw-semibold" href="/listings/new">
+          <i class="fa-solid fa-house-circle-plus me-1"></i> AirBnd your Home
+        </a>
+
+        <% if(!currentUser) { %>
+          <a class="nav-link btn btn-outline-dark px-3 py-1 ms-md-2" href="/signup">
+            Signup
+          </a>
+          <a class="nav-link btn btn-dark text-white px-3 py-1 ms-md-1" href="/login">
+            Login
+          </a>
+        <% } else { %>
+
+          <!-- User Dropdown -->
+          <div class="nav-item dropdown ms-md-2">
+            <a
+              class="nav-link dropdown-toggle fw-semibold"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-regular fa-circle-user me-1"></i>
+              <%= currentUser.username %>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li>
+                <a class="dropdown-item" href="/listings/new">
+                  <i class="fa-solid fa-plus me-1"></i> Create Listing
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <a class="dropdown-item text-danger" href="/logout">
+                  <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</nav>
+

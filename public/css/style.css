@@ -1,0 +1,103 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+/* NAVBAR */
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+.nav-link{
+    color: #222222 !important;
+}
+
+/* FOOTER */
+
+
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-socials,
+.f-info-links,
+.f-info-brand{
+    width: 100%;
+    vertical-align: middle;
+}
+
+.f-info-socials i{
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.f-info{
+    text-align: center;
+    height: 8rem;
+    background-color: #b1b0b0;
+    display: flex;
+    justify-content: space-evenly;   /* ✅ FIXED */
+    flex-wrap: wrap;
+    align-items: center;            
+}
+
+/* LISTING CARDS */
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight: 400 !important;
+}
+
+.listing-link{
+    text-decoration: none !important;
+}
+
+/* CARD HOVER EFFECT */
+.card-img-overlay{
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* BUTTONS */
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* SHOW PAGE */
+.show-img{
+    height: 30vh;
+    object-fit: cover;
+}
+.btns{
+    display: flex;
+    gap: 0.5rem;
+}
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}

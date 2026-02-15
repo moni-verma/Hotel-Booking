@@ -1,0 +1,147 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4 mb-5">
+  <div class="col-10 col-md-8 offset-md-2">
+    <div class="card shadow-sm border-0 p-4">
+      <h3 class="mb-3">Create a New Listing</h3>
+
+      <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        
+        <div class="mb-3">
+          <label for="title" class="form-label fw-semibold">Title</label>
+          <input
+            name="listing[title]"
+            placeholder="Enter title"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">
+            Please enter a title.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label fw-semibold">Description</label>
+          <textarea
+            name="listing[description]"
+            placeholder="Enter description"
+            class="form-control"
+            rows="4"
+            required
+          ></textarea>
+          <div class="invalid-feedback">
+            Please enter a description.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label fw-semibold">Image</label>
+          <input
+            name="listing[image][url]"
+            type="file"
+            class="form-control"
+            accept="image/*"
+            required
+          />
+          <div class="invalid-feedback">
+            Please upload an image.
+          </div>
+          <small class="text-muted">Supported formats: JPG, PNG, WEBP</small>
+        </div>
+
+        <!-- Image Preview -->
+        <div class="mb-3 d-none" id="previewBox">
+          <img id="imagePreview" class="img-fluid rounded shadow-sm" style="max-height: 220px; object-fit: cover;" />
+          <small class="text-muted d-block mt-1">Image preview</small>
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-12 col-md-4">
+            <label for="price" class="form-label fw-semibold">Price (₹ / night)</label>
+            <input
+              name="listing[price]"
+              placeholder="Enter price"
+              type="number"
+              class="form-control"
+              required
+              min="1"
+            />
+            <div class="invalid-feedback">
+              Please provide a valid price.
+            </div>
+          </div>
+
+          <div class="mb-3 col-12 col-md-8">
+            <label for="country" class="form-label fw-semibold">Country</label>
+            <input
+              name="listing[country]"
+              placeholder="Enter country"
+              type="text"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">
+              Please enter a country.
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="location" class="form-label fw-semibold">Location</label>
+          <input
+            name="listing[location]"
+            placeholder="Enter location"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">
+            Please enter a location.
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary px-4">Add Listing</button>
+          <a href="/listings" class="btn btn-outline-secondary px-4">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Bootstrap validation
+  (() => {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  })();
+
+  // Image preview
+  const imageInput = document.querySelector('input[name="listing[image][url]"]');
+  const previewBox = document.getElementById("previewBox");
+  const imagePreview = document.getElementById("imagePreview");
+
+  if (imageInput) {
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        imagePreview.src = reader.result;
+        previewBox.classList.remove("d-none");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+</script>

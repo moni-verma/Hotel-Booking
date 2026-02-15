@@ -1,0 +1,195 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  /* ---------- FILTER BAR ---------- */
+  #filters {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    overflow-x: auto;
+  }
+
+  .filter {
+    text-align: center;
+    min-width: 70px;
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+    opacity: 0.6;
+    transition: all 0.2s ease;
+  }
+
+  .filter i {
+    font-size: 1.3rem;
+  }
+
+  .filter p {
+    font-size: 0.85rem;
+    margin: 0.2rem 0 0;
+    white-space: nowrap;
+  }
+
+  .filter:hover,
+  .filter.active {
+    opacity: 1;
+    cursor: pointer;
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .filter.active {
+    border-bottom: 2px solid #222;
+    padding-bottom: 0.2rem;
+  }
+
+  /* ---------- TAX TOGGLE ---------- */
+  .tax-toggle {
+    margin-left: auto;
+    padding: 0.6rem 1rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    background: #fafafa;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .price {
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ---------- LISTING CARD ---------- */
+  .listing-card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .listing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  }
+
+  .listing-card img {
+    transition: transform 0.3s ease;
+  }
+
+  .listing-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .listing-link {
+    color: inherit;
+  }
+</style>
+
+<!-- ================= FILTERS ================= -->
+<div id="filters" class="container">
+  <% const categories = [
+    { icon: "fa-fire", name: "Trending" },
+    { icon: "fa-bed", name: "Rooms" },
+    { icon: "fa-mountain", name: "Mountains" },
+    { icon: "fa-building", name: "Iconic Cities", regular: true },
+    { icon: "fa-fort-awesome", name: "Castles", brand: true },
+    { icon: "fa-person-swimming", name: "Pools" },
+    { icon: "fa-snowflake", name: "Arctic" },
+    { icon: "fa-house", name: "Farms" },
+    { icon: "fa-campground", name: "Camping" }
+  ]; %>
+
+  <% for (let cat of categories) { %>
+    <div class="filter" data-category="<%= cat.name %>" title="<%= cat.name %>">
+      <div>
+        <i class="fa-<%= cat.brand ? 'brands' : (cat.regular ? 'regular' : 'solid') %> <%= cat.icon %>"></i>
+      </div>
+      <p><%= cat.name %></p>
+    </div>
+  <% } %>
+
+  <!-- TAX TOGGLE -->
+  <div class="tax-toggle ms-auto">
+    <div class="form-check form-switch mb-0">
+      <input class="form-check-input" type="checkbox" id="taxSwitch">
+      <label class="form-check-label small" for="taxSwitch">
+        Show price with tax
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LISTINGS ================= -->
+<div class="container">
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4 mt-3">
+    <% for (let listing of allListings) { %>
+      <a href="/listings/<%= listing._id %>" class="listing-link text-decoration-none">
+        <div class="card listing-card h-100">
+
+          <img
+            src="<%= listing.image.url %>"
+            class="card-img-top"
+            alt="Listing_img"
+            style="height: 20rem; object-fit: cover;"
+            loading="lazy"
+          >
+
+          <div class="card-body">
+            <p class="card-text mb-1 fw-semibold">
+              <%= listing.title %>
+            </p>
+            <p class="price text-muted mb-0">
+              ₹<span class="listing-price" data-price="<%= listing.price %>">
+                <%= listing.price %>
+              </span> / night
+            </p>
+          </div>
+
+        </div>
+      </a>
+    <% } %>
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+  /* -------- FILTER ACTIVE STATE -------- */
+  const filters = document.querySelectorAll(".filter");
+
+  filters.forEach(filter => {
+    filter.addEventListener("click", () => {
+      filters.forEach(f => f.classList.remove("active"));
+      filter.classList.add("active");
+
+      // Ready for backend filtering later
+      const category = filter.dataset.category;
+      console.log("Selected category:", category);
+    });
+  });
+
+  /* -------- TAX TOGGLE FOR ALL CARDS -------- */
+  const taxSwitch = document.getElementById("taxSwitch");
+  const prices = document.querySelectorAll(".listing-price");
+  const taxRate = 0.18;
+
+  taxSwitch.addEventListener("change", () => {
+    prices.forEach(priceEl => {
+      const basePrice = Number(priceEl.dataset.price);
+
+      priceEl.textContent = taxSwitch.checked
+        ? Math.round(basePrice + basePrice * taxRate)
+        : basePrice;
+    });
+  });
+
+  /* -------- REMEMBER TAX TOGGLE STATE -------- */
+  const savedTaxState = localStorage.getItem("showTax");
+  if (savedTaxState === "true") {
+    taxSwitch.checked = true;
+    taxSwitch.dispatchEvent(new Event("change"));
+  }
+
+  taxSwitch.addEventListener("change", () => {
+    localStorage.setItem("showTax", taxSwitch.checked);
+  });
+</script>

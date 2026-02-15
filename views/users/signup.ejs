@@ -1,0 +1,113 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row justify-content-center mt-5 mb-5">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card shadow-sm border-0 p-4">
+
+      <div class="text-center mb-3">
+        <i class="fa-solid fa-user-plus fa-2x mb-2"></i>
+        <h2 class="mb-0">Sign Up</h2>
+        <p class="text-muted small">Create your free account to get started.</p>
+      </div>
+
+      <form action="/signup" method="POST" class="needs-validation" novalidate>
+        
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Username</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="username" 
+            name="username" 
+            placeholder="Choose a username"
+            required
+            minlength="3"
+          >
+          <div class="invalid-feedback">
+            Please enter a username (min 3 characters).
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email address</label>
+          <input 
+            type="email" 
+            class="form-control" 
+            id="email" 
+            name="email" 
+            placeholder="you@example.com"
+            required
+          >
+          <div class="invalid-feedback">
+            Please enter a valid email address.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <div class="input-group">
+            <input 
+              type="password" 
+              class="form-control" 
+              id="password" 
+              name="password" 
+              placeholder="Create a strong password"
+              required
+              minlength="6"
+            >
+            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+            <div class="invalid-feedback">
+              Password must be at least 6 characters.
+            </div>
+          </div>
+          <small class="text-muted">Use at least 6 characters.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-2">
+          Create Account
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Already have an account?
+          <a href="/login" class="text-decoration-none">Login</a>
+        </small>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Bootstrap validation
+  (() => {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  })();
+
+  // Show/Hide password
+  const toggleBtn = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener("click", () => {
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+      toggleBtn.innerHTML = type === "password"
+        ? '<i class="fa-regular fa-eye"></i>'
+        : '<i class="fa-regular fa-eye-slash"></i>';
+    });
+  }
+</script>
